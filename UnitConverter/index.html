@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Unit Converter</title>
+</head>
+<body>
+
+<h2>Unit Converter</h2>
+
+<input type="text" id="value" placeholder="Enter value" oninput="convert()">
+
+<select id="unit" onchange="convert()">
+    <option value="km">KM</option>
+    <option value="m">M</option>
+    <option value="cm">CM</option>
+    <option value="mm">MM</option>
+</select>
+
+<p id="output"></p>
+
+<script>
+function convert() {
+    let value = document.getElementById("value").value;
+    let unit = document.getElementById("unit").value;
+
+    if (value === "" || isNaN(value)) {
+        document.getElementById("output").innerText = "Invalid input!";
+        return;
+    }
+
+    value = Number(value);
+
+    let km, m, cm, mm;
+
+    if (unit === "km") {
+        km = value;
+        m = value * 1000;
+        cm = value * 100000;
+        mm = value * 1000000;
+    } 
+    else if (unit === "m") {
+        km = value / 1000;
+        m = value;
+        cm = value * 100;
+        mm = value * 1000;
+    } 
+    else if (unit === "cm") {
+        km = value / 100000;
+        m = value / 100;
+        cm = value;
+        mm = value * 10;
+    } 
+    else {
+        km = value / 1000000;
+        m = value / 1000;
+        cm = value / 10;
+        mm = value;
+    }
+
+    document.getElementById("output").innerText =
+        "KM: " + km + " | M: " + m + " | CM: " + cm + " | MM: " + mm;
+}
+</script>
+
+</body>
+</html>

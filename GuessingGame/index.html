@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Number Guessing Game</title>
+</head>
+<body>
+
+<h2>Number Guessing Game</h2>
+
+<input type="number" id="guess" placeholder="Enter number (1-100)">
+<button onclick="checkGuess()">Guess</button>
+<button onclick="resetGame()">Reset</button>
+
+<p id="result"></p>
+<p id="tries"></p>
+
+<script>
+    
+    let number = Math.floor(Math.random() * 100) + 1;
+    let count = 0;
+
+    function checkGuess() {
+        let guess = document.getElementById("guess").value;
+
+        if (guess === "") {
+            document.getElementById("result").innerText = "Enter a number!";
+            return;
+        }
+
+        count++;
+
+        if (guess > number) {
+            document.getElementById("result").innerText = "Too High!";
+        } 
+        else if (guess < number) {
+            document.getElementById("result").innerText = "Too Low!";
+        } 
+        else {
+            document.getElementById("result").innerText = "Correct!";
+            document.getElementById("tries").innerText = "Tries: " + count;
+        }
+    }
+
+    function resetGame() {
+        number = Math.floor(Math.random() * 100) + 1;
+        count = 0;
+        document.getElementById("guess").value = "";
+        document.getElementById("result").innerText = "";
+        document.getElementById("tries").innerText = "";
+    }
+</script>
+
+</body>
+</html>
